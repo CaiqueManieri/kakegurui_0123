@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>0123 — Nim Zero</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8233c'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='10' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand" aria-label="0123">
+          <span style="--c: #e0465c">0</span><span style="--c: #6f97e6">1</span><span style="--c: #4fc274">2</span
+          ><span style="--c: #f1c12d">3</span>
+          <small>Nim Zero</small>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Rodada</span><strong id="stat-round">–</strong></div>
+          <div class="stat"><span>Aposta</span><strong id="stat-stake">–</strong></div>
+          <div class="stat" id="stat-pot-wrap" hidden><span>Pote</span><strong id="stat-pot">0</strong></div>
+        </div>
+        <div class="top-actions">
+          <button class="btn small" id="btn-rules" type="button">Regras</button>
+          <button class="btn small" id="btn-restart" type="button">Nova partida</button>
+        </div>
+      </header>
+
+      <main class="table">
+        <div class="deck" id="deck" aria-label="Monte de compra"></div>
+        <section class="seat seat-top" id="seat-2"></section>
+        <section class="seat seat-left" id="seat-1"></section>
+        <section class="center">
+          <div class="banner" id="banner"></div>
+          <div class="sum-box" id="sum-box">
+            <div class="sum-label">Soma</div>
+            <div class="sum-value"><span id="sum-value">0</span><small>/ 10</small></div>
+            <div class="pips" id="pips"></div>
+          </div>
+          <div class="bank" id="bank"></div>
+          <div class="pile" id="pile"></div>
+        </section>
+        <section class="seat seat-right" id="seat-3"></section>
+        <section class="seat seat-bottom" id="seat-0"></section>
+      </main>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Contagem de cartas</h2>
+          <div class="counter" id="counter"></div>
+          <p class="panel-note">“Não vistas” desconta a mesa e a sua mão.</p>
+        </section>
+        <section class="panel log-panel">
+          <h2>Histórico</h2>
+          <ol class="log" id="log"></ol>
+        </section>
+      </aside>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <div class="overlay" id="rules" hidden></div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/chips.js"></script>
+    <script src="js/ui.js"></script>
+  </body>
+</html>
